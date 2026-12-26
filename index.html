@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="Данилович Виталий. Telegram: @Vit_375">
+<title>Данилович Виталий</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0a0a0a;
+    --text: #f4f1ec;
+    --muted: #a09b94;
+    --line: #2b2927;
+    --amber: #ffb454;
+    --coral: #ff6b57;
+    --sky: #58c4ff;
+    --mx: 50%;               /* положение указателя, обновляется из JS */
+    --my: 40%;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: max(32px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom));
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Мягкий свет, который следует за курсором */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(520px circle at var(--mx) var(--my), rgba(255, 140, 90, .10), transparent 70%);
+    pointer-events: none;
+  }
+
+  main {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    text-align: center;
+  }
+
+  /* ---------- Имя ---------- */
+  h1 {
+    position: relative;
+    font-size: clamp(2.7rem, 13.5vw, 8.5rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -.035em;
+  }
+
+  .name, .glow {
+    display: block;
+    padding: .04em .06em .12em;
+    background: linear-gradient(100deg, var(--amber), var(--coral) 35%, var(--sky) 70%, var(--amber));
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: flow 12s ease-in-out infinite alternate;
+  }
+  .name { position: relative; }
+  .glow {
+    position: absolute;
+    inset: 0;
+    filter: blur(28px);
+    opacity: .75;
+    pointer-events: none;
+    user-select: none;
+  }
+  .line { display: block; }
+
+  @keyframes flow { to { background-position: 100% 0; } }
+
+  /* ---------- Иконки ---------- */
+  .social {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin: clamp(32px, 6vh, 56px) 0 clamp(28px, 5vh, 44px);
+    padding: 0;
+    list-style: none;
+  }
+
+  .icon {
+    --c: var(--coral);
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: #131211;
+    color: var(--text);
+    cursor: pointer;
+    transition: transform .25s, color .25s, border-color .25s, box-shadow .25s;
+  }
+  .icon svg { width: 26px; height: 26px; transition: transform .25s; }
+  .icon.tg { --c: var(--sky); }
+  .icon.copy { --c: var(--amber); }
+
+  @media (hover: hover) {
+    .icon:hover {
+      transform: translateY(-5px);
+      color: var(--c);
+      border-color: var(--c);
+      box-shadow: 0 10px 30px -8px var(--c);
+    }
+    .icon:hover svg { transform: scale(1.14) rotate(-6deg); }
+  }
+  .icon:active { transform: scale(.94); color: var(--c); border-color: var(--c); }
+
+  /* ---------- Кнопка ---------- */
+  .cta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 60px;
+    padding: 0 34px;
+    border-radius: 999px;
+    background: linear-gradient(100deg, var(--amber), var(--coral));
+    color: #1a0b05;
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-decoration: none;
+    overflow: hidden;
+    box-shadow: 0 8px 32px -8px rgba(255, 107, 87, .6);
+    transition: transform .25s, box-shadow .25s;
+    animation: breathe 3.2s ease-in-out infinite;
+  }
+  .cta::after {              /* блик */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .5) 50%, transparent 65%);
+    transform: translateX(-100%);
+  }
+  .cta svg { width: 22px; height: 22px; transition: transform .25s; }
+
+  @media (hover: hover) {
+    .cta:hover { transform: scale(1.05); box-shadow: 0 14px 44px -8px rgba(255, 107, 87, .85); }
+    .cta:hover::after { transform: translateX(100%); transition: transform .7s; }
+    .cta:hover svg { transform: translate(3px, -3px); }
+  }
+  .cta:active { transform: scale(.97); }
+  .cta.sent svg { animation: fly .8s ease-in-out; }
+
+  @keyframes breathe {
+    50% { box-shadow: 0 10px 46px -4px rgba(255, 107, 87, .8); }
+  }
+  @keyframes fly {
+    45%  { transform: translate(70px, -60px) scale(.7); opacity: 0; }
+    46%  { transform: translate(-50px, 50px) scale(.7); opacity: 0; }
+    100% { transform: none; opacity: 1; }
+  }
+
+  .handle {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 24px;
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+  .handle a { color: inherit; text-underline-offset: 4px; }
+  .handle a:hover { color: var(--text); }
+
+  .status {
+    min-height: 1.5em;
+    margin-top: 10px;
+    color: var(--amber);
+    font-size: .95rem;
+    opacity: 0;
+    transition: opacity .25s;
+  }
+  .status.show { opacity: 1; }
+
+  :focus-visible { outline: 3px solid var(--sky); outline-offset: 4px; }
+
+  @media (max-width: 480px) {
+    .cta { width: 100%; max-width: 340px; }
+    .glow { filter: blur(18px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>
+    <span class="glow" aria-hidden="true"><span class="line">Данилович</span> <span class="line">Виталий</span></span>
+    <span class="name"><span class="line">Данилович</span> <span class="line">Виталий</span></span>
+  </h1>
+
+  <ul class="social">
+    <!-- Чтобы добавить соцсеть, скопируйте этот <li>, поменяйте ссылку, подпись и SVG -->
+    <li>
+      <a class="icon tg" href="https://t.me/Vit_375" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.2c-.2 1-.9 1.300-1.700.8l-4.800-3.500-2.300 2.200c-.3.3-.5.5-1 .5l.3-4.900 8.900-8c.4-.3-.1-.5-.6-.2L6.500 13 1.800 11.500c-1-.3-1-1 .2-1.500l18.500-7.100c.9-.3 1.600.2 1.400 1.400Z"/></svg>
+      </a>
+    </li>
+    <li>
+      <a class="icon mail" data-mail aria-label="E-mail" title="E-mail">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+      </a>
+    </li>
+    <li>
+      <button class="icon copy" id="copy" type="button" aria-label="Скопировать @Vit_375" title="Скопировать ник">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h2"/></svg>
+      </button>
+    </li>
+  </ul>
+
+  <a class="cta" id="cta" href="https://t.me/Vit_375" target="_blank" rel="noopener">
+    Написать мне
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></svg>
+  </a>
+
+  <p class="handle"><span>@Vit_375</span> <a data-mail="text"></a></p>
+  <p class="status" id="status" role="status"></p>
+</main>
+
+<script>
+  const root = document.documentElement;
+  const cta = document.getElementById('cta');
+  const statusEl = document.getElementById('status');
+  const HANDLE = '@Vit_375';
+  let timer;
+
+  // Почта хранится задом наперёд, чтобы её не нашли спам-боты в коде страницы
+  const mail = ['pvnad', 'ur.xobni'].map(s => [...s].reverse().join('')).join('\x40');
+  document.querySelectorAll('[data-mail]').forEach(link => {
+    link.href = 'mail' + 'to:' + mail;
+    if (link.dataset.mail === 'text') link.textContent = mail;
+    else {
+      link.title = mail;
+      link.setAttribute('aria-label', 'Написать на почту ' + mail);
+    }
+  });
+
+  // Свет следует за курсором
+  addEventListener('pointermove', e => {
+    root.style.setProperty('--mx', e.clientX + 'px');
+    root.style.setProperty('--my', e.clientY + 'px');
+  }, { passive: true });
+
+  // Самолётик улетает при нажатии
+  cta.addEventListener('click', () => {
+    cta.classList.remove('sent');
+    void cta.offsetWidth;    // перезапуск анимации
+    cta.classList.add('sent');
+  });
+
+  function fallbackCopy(text) {
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.style.cssText = 'position:fixed;top:0;opacity:0';
+    document.body.append(field);
+    field.select();
+    const ok = document.execCommand('copy');
+    field.remove();
+    return ok;
+  }
+
+  document.getElementById('copy').addEventListener('click', async e => {
+    const button = e.currentTarget;
+    let ok;
+    try {
+      await navigator.clipboard.writeText(HANDLE);
+      ok = true;
+    } catch {
+      ok = fallbackCopy(HANDLE);
+      button.focus();
+    }
+    statusEl.textContent = ok ? 'Ник скопирован' : 'Не удалось скопировать. Ник: ' + HANDLE;
+    statusEl.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(() => statusEl.classList.remove('show'), 2500);
+  });
+</script>
+</body>
+</html>
