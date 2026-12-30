@@ -16,6 +16,7 @@
   :root {
     --page: #dfe5f0; --surface: #ffffff; --ink: #0c1030;
     --name: #2433ff; --name-ink: #ffffff; --shape: #d3ff45;
+    --g1: #8a1fff; --g2: #0a68f5; --g3: #d01c8b;   /* пятна градиента */
     --prompt: #d3ff45; --prompt-ink: #10180a;
     --cta: #0c1030; --cta-ink: #ffffff;
     --shape-radius: 50%; --shape-turn: 0deg;
@@ -23,6 +24,7 @@
   [data-vibe="sunset"] {
     --page: #ffd5c7; --surface: #fff3ee; --ink: #3a0a1e;
     --name: #ff5a3c; --name-ink: #2a0512; --shape: #ffc93c;
+    --g1: #ffae2b; --g2: #ff4778; --g3: #ff8f3f;   /* пятна градиента */
     --prompt: #ffc93c; --prompt-ink: #3a0a1e;
     --cta: #3a0a1e; --cta-ink: #ffe9df;
     --shape-radius: 50% 50% 0 0; --shape-turn: 0deg;
@@ -30,6 +32,7 @@
   [data-vibe="forest"] {
     --page: #c9dccd; --surface: #f2f8f1; --ink: #0b2a1c;
     --name: #0f5c3a; --name-ink: #eaffd9; --shape: #ffb3d1;
+    --g1: #0a7565; --g2: #3a7a1c; --g3: #07403c;   /* пятна градиента */
     --prompt: #ffb3d1; --prompt-ink: #3a0a22;
     --cta: #0b2a1c; --cta-ink: #eaffd9;
     --shape-radius: 0 100% 0 100%; --shape-turn: 0deg;
@@ -38,6 +41,7 @@
     color-scheme: dark;
     --page: #0b0b12; --surface: #1c1c29; --ink: #f0efff;
     --name: #25223d; --name-ink: #cdbdff; --shape: #7cf5d0;
+    --g1: #50308f; --g2: #124a66; --g3: #64245f;   /* пятна градиента */
     --prompt: #7cf5d0; --prompt-ink: #06251b;
     --cta: #cdbdff; --cta-ink: #14102b;
     --shape-radius: 22%; --shape-turn: 45deg;
@@ -94,6 +98,29 @@
     color: var(--name-ink);
     touch-action: pan-y;
   }
+  .aura { position: absolute; inset: 0; overflow: hidden; }
+  .aura span {
+    position: absolute;
+    width: 75%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--g), transparent);
+    will-change: transform;
+    animation: drift 16s ease-in-out infinite alternate;
+  }
+  .aura span:nth-child(1) { --g: var(--g1); left: -18%; top: -45%; --dx: 45%; --dy: 30%; }
+  .aura span:nth-child(2) { --g: var(--g2); right: -20%; top: -20%; --dx: -40%; --dy: 35%; animation-duration: 21s; }
+  .aura span:nth-child(3) { --g: var(--g3); left: 25%; bottom: -60%; --dx: 35%; --dy: -30%; animation-duration: 18s; }
+  .aura::after {             /* зерно */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: .13;
+    will-change: transform;    /* отдельный слой: зерно не перерисовывается в каждом кадре */
+  }
+  @keyframes drift { to { transform: translate(var(--dx), var(--dy)) scale(1.15); } }
+  .shape, h1 { position: relative; }
   .shape {
     align-self: flex-end;
     width: clamp(110px, 21cqi, 210px);
@@ -237,6 +264,7 @@
 <body>
 <main>
   <section class="tile name wide" id="name">
+    <div class="aura" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="shape" id="shape"></div>
     <h1>
       <span class="sr">Данилович Виталий</span>
